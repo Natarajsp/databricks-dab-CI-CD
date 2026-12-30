@@ -22,9 +22,14 @@ resources:
           default: ${var.schema}
 
       tasks:
-        - task_key: notebook_task
+        - task_key: sales_customer_notebook_task
           notebook_task:
             notebook_path: ../src/sales_customer_analytics_notebook.ipynb
+        - task_key: sales_transaction_notebook_task
+          depends_on:
+            - task_key: sales_customer_notebook_task
+          notebook_task:
+            notebook_path: ../src/sales_transactions_analytics_notebook.ipynb
 
       environments:
         - environment_key: default

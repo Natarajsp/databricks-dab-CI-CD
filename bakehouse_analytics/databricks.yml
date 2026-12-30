@@ -1,7 +1,7 @@
-# This is a Declarative Automation Bundle definition for bakehouse_analytics_feature_1.
+# This is a Declarative Automation Bundle definition for bakehouse_analytics.
 # See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
 bundle:
-  name: bakehouse_analytics_feature_1
+  name: bakehouse_analytics
   uuid: f31ad2ba-a757-4fdb-9afe-6c1179bc16a7
 
 include:
@@ -20,14 +20,20 @@ targets:
     # - Deployed resources get prefixed with '[dev my_user_name]'
     # - Any job schedules and triggers are paused by default.
     # See also https://docs.databricks.com/dev-tools/bundles/deployment-modes.html.
-    mode: development
+    # mode: development
+    presets:
+      name_prefix: dev_
+
     default: true
     workspace:
       host: https://dbc-6ca3c17c-547c.cloud.databricks.com
     variables:
       catalog: bakehouse_analytics_dev
       schema: dev
+
   prod:
+    presets:
+      name_prefix: prod_
     mode: production
     workspace:
       host: https://dbc-6ca3c17c-547c.cloud.databricks.com
